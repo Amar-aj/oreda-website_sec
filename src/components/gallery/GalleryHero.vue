@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import solarImg from '@/assets/images/hero/solar.jpg'
+import heroImg from '@/assets/images/gallery/oreda-building.webp'
 import { Camera } from 'lucide-vue-next'
 import { onMounted, onUnmounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
@@ -33,7 +33,7 @@ onUnmounted(() => observer?.disconnect())
   >
     <div class="pointer-events-none absolute inset-0" aria-hidden="true">
       <img
-        :src="solarImg"
+        :src="heroImg"
         alt=""
         class="gallery-hero-photo"
       />
@@ -81,8 +81,8 @@ onUnmounted(() => observer?.disconnect())
         <p
           class="mt-3.5 max-w-xl text-[14px] leading-relaxed text-white/68 sm:text-[15px]"
         >
-          Field programmes, community outreach, project sites and institutional
-          milestones captured across the state.
+          Rooftop solar installations, a solar powered cold room and the OREDA
+          Limited building.
         </p>
       </div>
     </div>

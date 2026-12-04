@@ -1,42 +1,16 @@
 <script setup lang="ts">
-import aboutPanelImg from '@/assets/images/about/about-panel.jpg'
-import hybridImg from '@/assets/images/hero/hybrid.jpg'
-import ruralImg from '@/assets/images/hero/rural.jpg'
-import solarImg from '@/assets/images/hero/solar.jpg'
 import { ArrowRight, X } from 'lucide-vue-next'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
+import { galleryPhotos } from '@/data/gallery'
 
-const items = [
-  {
-    id: 1,
-    src: aboutPanelImg,
-    category: 'Leadership',
-    title: 'Institutional engagement',
-    span: 'hero',
-  },
-  {
-    id: 2,
-    src: solarImg,
-    category: 'Programme',
-    title: 'Solar mission outreach',
-    span: 'top-a',
-  },
-  {
-    id: 3,
-    src: ruralImg,
-    category: 'Community',
-    title: 'Rural energy access',
-    span: 'top-b',
-  },
-  {
-    id: 4,
-    src: hybridImg,
-    category: 'Projects',
-    title: 'Hybrid renewable sites',
-    span: 'wide',
-  },
-]
+const spans = ['hero', 'top-a', 'top-b', 'wide']
+
+// First four gallery photos; the large tile needs the full-size file.
+const items = galleryPhotos.slice(0, spans.length).map((photo, index) => ({
+  ...photo,
+  span: spans[index],
+}))
 
 const sectionRef = ref<HTMLElement | null>(null)
 const inView = ref(false)
@@ -153,7 +127,7 @@ onUnmounted(() => {
           @click="openLightbox(item.id)"
         >
           <img
-            :src="item.src"
+            :src="item.span === 'hero' ? item.src : item.thumb"
             :alt="item.title"
             class="gallery-card-img"
             loading="lazy"

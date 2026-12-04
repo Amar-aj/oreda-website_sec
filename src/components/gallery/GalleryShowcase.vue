@@ -1,10 +1,4 @@
 <script setup lang="ts">
-import aboutOredaImg from '@/assets/images/about/about-oreda.jpg'
-import aboutPanelImg from '@/assets/images/about/about-panel.jpg'
-import hybridImg from '@/assets/images/hero/hybrid.jpg'
-import ruralImg from '@/assets/images/hero/rural.jpg'
-import solarImg from '@/assets/images/hero/solar.jpg'
-import windImg from '@/assets/images/hero/wind.jpg'
 import {
   ChevronLeft,
   ChevronRight,
@@ -12,210 +6,15 @@ import {
   X,
 } from 'lucide-vue-next'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { galleryPhotos as items, type GalleryCategory } from '@/data/gallery'
 
-type Category =
-  | 'All'
-  | 'Programmes'
-  | 'Projects'
-  | 'Community'
-  | 'Leadership'
-  | 'Events'
-
-interface GalleryItem {
-  id: number
-  src: string
-  category: Exclude<Category, 'All'>
-  title: string
-  caption: string
-}
+type Category = 'All' | GalleryCategory
 
 const categories: Category[] = [
   'All',
-  'Programmes',
-  'Projects',
-  'Community',
-  'Leadership',
-  'Events',
-]
-
-const photos = {
-  panel: aboutPanelImg,
-  oreda: aboutOredaImg,
-  solar: solarImg,
-  rural: ruralImg,
-  hybrid: hybridImg,
-  wind: windImg,
-}
-
-const items: GalleryItem[] = [
-  {
-    id: 1,
-    src: photos.panel,
-    category: 'Leadership',
-    title: 'Institutional engagement',
-    caption: 'OREDA leadership in dialogue on renewable energy delivery.',
-  },
-  {
-    id: 2,
-    src: photos.solar,
-    category: 'Programmes',
-    title: 'Solar mission outreach',
-    caption: 'Citizen-facing solar scheme awareness across Odisha.',
-  },
-  {
-    id: 3,
-    src: photos.rural,
-    category: 'Community',
-    title: 'Rural energy access',
-    caption: 'Clean power reaching households and community spaces.',
-  },
-  {
-    id: 4,
-    src: photos.hybrid,
-    category: 'Projects',
-    title: 'Hybrid renewable sites',
-    caption: 'Integrated solar and supporting infrastructure in the field.',
-  },
-  {
-    id: 5,
-    src: photos.wind,
-    category: 'Projects',
-    title: 'Wind corridor progress',
-    caption: 'Renewable generation capacity expanding across the state.',
-  },
-  {
-    id: 6,
-    src: photos.oreda,
-    category: 'Events',
-    title: 'Agency milestones',
-    caption: 'Moments from OREDA’s programmes and public engagements.',
-  },
-  {
-    id: 7,
-    src: photos.solar,
-    category: 'Programmes',
-    title: 'Rooftop solar drive',
-    caption: 'Household and institutional rooftop installations underway.',
-  },
-  {
-    id: 8,
-    src: photos.rural,
-    category: 'Community',
-    title: 'Village electrification',
-    caption: 'Last-mile renewable solutions for rural Odisha.',
-  },
-  {
-    id: 9,
-    src: photos.panel,
-    category: 'Leadership',
-    title: 'Policy & partnership',
-    caption: 'Collaboration for a sustainable energy future.',
-  },
-  {
-    id: 10,
-    src: photos.hybrid,
-    category: 'Events',
-    title: 'Field review visits',
-    caption: 'On-ground review of scheme delivery and project sites.',
-  },
-  {
-    id: 11,
-    src: photos.wind,
-    category: 'Projects',
-    title: 'Clean power landscape',
-    caption: 'Landscapes shaped by Odisha’s renewable transition.',
-  },
-  {
-    id: 12,
-    src: photos.oreda,
-    category: 'Programmes',
-    title: 'Scheme facilitation',
-    caption: 'Supporting citizens through OREDA’s renewable schemes.',
-  },
-  {
-    id: 13,
-    src: photos.solar,
-    category: 'Programmes',
-    title: 'Solar park overview',
-    caption: 'Large-scale solar assets supporting Odisha’s clean energy goals.',
-  },
-  {
-    id: 14,
-    src: photos.rural,
-    category: 'Community',
-    title: 'Community solar hubs',
-    caption: 'Shared renewable infrastructure strengthening local access.',
-  },
-  {
-    id: 15,
-    src: photos.hybrid,
-    category: 'Projects',
-    title: 'Project commissioning',
-    caption: 'Renewable installations moving from build to operation.',
-  },
-  {
-    id: 16,
-    src: photos.wind,
-    category: 'Programmes',
-    title: 'Clean energy awareness',
-    caption: 'Outreach programmes highlighting renewable options for citizens.',
-  },
-  {
-    id: 17,
-    src: photos.panel,
-    category: 'Leadership',
-    title: 'Stakeholder consultation',
-    caption: 'Engagements guiding Odisha’s renewable energy roadmap.',
-  },
-  {
-    id: 18,
-    src: photos.solar,
-    category: 'Projects',
-    title: 'Utility-scale solar',
-    caption: 'Grid-connected solar capacity across project locations.',
-  },
-  {
-    id: 19,
-    src: photos.rural,
-    category: 'Community',
-    title: 'Household solar support',
-    caption: 'Helping families adopt rooftop and off-grid solar solutions.',
-  },
-  {
-    id: 20,
-    src: photos.oreda,
-    category: 'Events',
-    title: 'Public programme day',
-    caption: 'Community gatherings around OREDA scheme launches.',
-  },
-  {
-    id: 21,
-    src: photos.hybrid,
-    category: 'Programmes',
-    title: 'PM Surya Ghar support',
-    caption: 'Guiding applicants through rooftop solar scheme benefits.',
-  },
-  {
-    id: 22,
-    src: photos.wind,
-    category: 'Projects',
-    title: 'Generation assets review',
-    caption: 'Monitoring renewable assets for reliable clean power.',
-  },
-  {
-    id: 23,
-    src: photos.panel,
-    category: 'Events',
-    title: 'Knowledge exchange',
-    caption: 'Workshops and briefings on renewable programme delivery.',
-  },
-  {
-    id: 24,
-    src: photos.solar,
-    category: 'Community',
-    title: 'Local energy champions',
-    caption: 'Community partners enabling wider scheme participation.',
-  },
+  'Rooftop Solar',
+  'Solar Cold Room',
+  'OREDA Building',
 ]
 
 const activeCategory = ref<Category>('All')
@@ -376,7 +175,7 @@ onUnmounted(() => {
           @click="openLightbox(item.id)"
         >
           <img
-            :src="item.src"
+            :src="item.thumb"
             :alt="item.title"
             class="gallery-tile-img"
             loading="lazy"
